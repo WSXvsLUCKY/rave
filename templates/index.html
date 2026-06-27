@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAVE ROOM — смотрим вместе</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="laser-bg"></div>
+
+  <main id="page-home">
+    <div class="flyer-eyebrow">вход свободный · 0+ регистрации</div>
+
+    <h1 class="flyer-title">RAVE<br>ROOM</h1>
+
+    <p class="flyer-sub">
+      Создай комнату, отправь ссылку друзьям — и смотрите любое видео
+      из браузера синхронно, с чатом, как на настоящем рейве.
+    </p>
+
+    <div class="home-actions">
+      <form action="{{ url_for('create_room') }}" method="post">
+        <button type="submit" class="btn btn-primary">
+          Создать комнату <span class="eq"><span></span><span></span><span></span><span></span></span>
+        </button>
+      </form>
+
+      <form action="{{ url_for('join_by_code') }}" method="post" class="join-row">
+        <input
+          class="input"
+          type="text"
+          name="room_code"
+          placeholder="код комнаты, напр. a1b2c3"
+          autocomplete="off"
+          maxlength="12"
+        >
+        <button type="submit" class="btn btn-ghost">Войти</button>
+      </form>
+    </div>
+
+    <div class="home-footer">без логина · без пароля · только ссылка</div>
+  </main>
+</body>
+</html>
